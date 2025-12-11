@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    // ... other options
+    "esModuleInterop": true,
+    // Implies 'allowSyntheticDefaultImports', which is helpful
+    // ... other options
+  },
+  // ... other configs
+}
