@@ -1,0 +1,152 @@
+---
+openapi: 3.0.2
+info:
+  title: Items APIs
+  version: 2.0.0
+  description: API definition of Item APIs
+  contact:
+    name: Laurent Broudoux
+    url: http://github.com/cuongld2
+    email: ledinhcuong99@gmail.com
+  license:
+    name: MIT License
+    url: https://opensource.org/licenses/MIT
+paths:
+  /items:
+    summary: Get all items and create item
+    get:
+      tags:
+      - items
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Item'
+              examples:
+                items_json:
+                  value:
+                  - name: cuong
+                    id: 1
+                  - name: thanh
+                    id: 2
+          description: Get list of items
+      operationId: GetItems
+      summary: Get list of items
+    post:
+      tags:
+      - items
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Item'
+            examples:
+              cuong:
+                value:
+                  name: cuong
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+              examples:
+                cuong:
+                  value:
+                  - name: cuong
+          description: Get list of items
+      operationId: GetItems
+      summary: Get list of items
+  /items/{id}:
+    summary: Specific operation on item
+    get:
+      parameters:
+      - examples:
+          cuong:
+            value: 1765510182324
+        name: id
+        description: item id
+        schema:
+          type: string
+        in: path
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+              examples:
+                cuong:
+                  value:
+                    id: 1765510182324
+                    name: cuong
+          description: Item with specified name
+      operationId: GetItemById
+      summary: Get Item by id
+      description: Get Item by id
+    put:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Item'
+            examples:
+              cuong:
+                value:
+                  name: cuong1
+        required: true
+      parameters:
+      - examples:
+          cuong:
+            value: 1765510182324
+        name: id
+        description: item id
+        schema:
+          type: string
+        in: path
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+              examples:
+                cuong:
+                  value:
+                    name: cuong1
+                    id: 1765510182324
+          description: Changed item
+      operationId: PutItem
+      summary: Put existing item
+    # parameters:
+    # - name: name
+    #   description: pastry name
+    #   schema:
+    #     type: string
+    #   in: path
+    #   required: true
+components:
+  schemas:
+    Item:
+      title: Root Type for Item
+      description: The root of the Item type's schema.
+      type: object
+      properties:
+        id:
+          description: Id of this item
+          type: number
+        name:
+          description: A name of this item
+          type: string
+      example:
+        id: 1
+        name: cuong
+tags:
+- name: item
+  description: Item resource

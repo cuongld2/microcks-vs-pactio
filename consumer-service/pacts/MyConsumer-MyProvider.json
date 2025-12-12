@@ -7,6 +7,133 @@
       "description": "a request for all items with the builder pattern",
       "providerStates": [
         {
+          "name": "Create a new item"
+        }
+      ],
+      "request": {
+        "body": {
+          "name": "Burger"
+        },
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "body": {
+            "$": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "method": "POST",
+        "path": "/items"
+      },
+      "response": {
+        "body": {
+          "id": 123456,
+          "name": "Burger"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "body": {
+            "$": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "status": 201
+      }
+    },
+    {
+      "description": "a request for all items with the builder pattern",
+      "providerStates": [
+        {
+          "name": "Delete an existing item"
+        }
+      ],
+      "request": {
+        "headers": {
+          "Accept": "application/json"
+        },
+        "method": "DELETE",
+        "path": "/items/1"
+      },
+      "response": {
+        "body": {
+          "id": 123456,
+          "name": "Burger"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "body": {
+            "$": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      }
+    },
+    {
+      "description": "a request for all items with the builder pattern",
+      "providerStates": [
+        {
+          "name": "Get a specific item based on its id"
+        }
+      ],
+      "request": {
+        "headers": {
+          "Accept": "application/json"
+        },
+        "method": "GET",
+        "path": "/items/1"
+      },
+      "response": {
+        "body": {
+          "id": 123456,
+          "name": "Burger"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "body": {
+            "$": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      }
+    },
+    {
+      "description": "a request for all items with the builder pattern",
+      "providerStates": [
+        {
           "name": "I have a list of items"
         }
       ],
@@ -35,6 +162,59 @@
                 {
                   "match": "type",
                   "min": 1
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      }
+    },
+    {
+      "description": "a request for all items with the builder pattern",
+      "providerStates": [
+        {
+          "name": "Update an existing item"
+        }
+      ],
+      "request": {
+        "body": {
+          "name": "Burger"
+        },
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "body": {
+            "$": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "method": "PUT",
+        "path": "/items/1"
+      },
+      "response": {
+        "body": {
+          "id": 123456,
+          "name": "Burger"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "body": {
+            "$": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
                 }
               ]
             }

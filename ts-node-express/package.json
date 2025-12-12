@@ -9,20 +9,15 @@
     "dev": "npx ts-node src/server.ts",
     "lint": "eslint 'src/**/*.ts'"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/c99rahul/ts-node-express.git"
-  },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/c99rahul/ts-node-express/issues"
-  },
-  "homepage": "https://github.com/c99rahul/ts-node-express#readme",
   "dependencies": {
+    "@pact-foundation/pact": "^16.0.2",
     "dotenv": "^16.4.7",
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6"
   },
   "devDependencies": {
     "@types/express": "^5.0.1",
